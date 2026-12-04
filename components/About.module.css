@@ -1,0 +1,2 @@
+.about { padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px; }
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
