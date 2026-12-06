@@ -13,6 +13,12 @@ npm run dev       # http://localhost:3000
 
 `npm run build` writes the finished static site to `out/`, ready for Firebase Hosting, GitHub Pages, Netlify or any static host. `npm start` serves that build locally, and `npm run lint` type-checks the project.
 
+## Live events and community membership
+
+The Events section loads active ongoing and upcoming events at runtime from Community Admin's `GET /api/events.json`, so publishing an event does not require rebuilding this static site. Production uses `https://admin.gdgsrilanka.org`; local development uses the `dev-db` Community Admin deployment. Override either with `NEXT_PUBLIC_COMMUNITY_ADMIN_ORIGIN`.
+
+The membership card signs visitors in with Google and sends their Firebase ID token to `POST /api/members/register`. Community Admin verifies the token and records a non-privileged member under `users/{uid}` for admins and organizers to see under **Community people → Members**. Enable Google Authentication and authorize `gdgsrilanka.org`, `www.gdgsrilanka.org`, `localhost`, and any deployment domains in the Firebase console. Deploy Community Admin before this site.
+
 ## Where things live
 
 | What | Where |
@@ -35,7 +41,7 @@ Anything in `[brackets]` in `site.ts` is a placeholder waiting for real details.
 
 ### Technology logos
 
-The "Technologies we talk about" section lists technologies from `technologies` in `data/site.ts`. To show a product's official logo, put the file (SVG preferred, from the product's brand page) in `public/images/tech/` and set its `logo` path. Until then a coloured placeholder tile is shown.
+The "Technologies we talk about" section lists `technologies` from `data/site.ts`. Each card uses a current full-colour product mark or official wordmark from `public/images/tech/`, displayed on a white logo surface so approved brand colours remain readable in both themes. Product marks without a public wordmark are paired with a plain-text product name. The logos remain trademarks of their owners.
 
 ### The intro scene
 
@@ -54,7 +60,7 @@ All logos are the official files from [gdgsrilanka/brand-assets](https://github.
 
 ### Light and dark mode
 
-A small script in `app/layout.tsx` picks the theme before the first paint. It uses the visitor's saved choice, or their device setting on a first visit, so the page never flashes the wrong theme. Theme colours are CSS variables in `globals.css`. Any image with the class `scene-day` or `scene-night` fades in and out with the theme.
+Light mode is the default. A small script in `app/layout.tsx` applies the visitor's saved choice before the first paint, so the page never flashes the wrong theme. Switching themes reveals the new theme as a circle that spreads from the switch you pressed until it fills the screen (about 0.45 s, using the browser's View Transitions). Browsers without View Transitions ease the colours instead. In the intro, the night scene fades in over the day one (or the reverse), and the moon (`night-moon.webp`, its own image in the sky layer) rises from behind the hills when the page goes dark and sets when it goes light. Theme colours are CSS variables in `globals.css`.
 
 ## Licence
 

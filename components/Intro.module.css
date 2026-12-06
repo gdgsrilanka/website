@@ -62,11 +62,6 @@
 .welcome,
 .sub {
   color: var(--intro-sub);
-  opacity: 0;
-  animation: logoIn 1.1s ease-out 0.7s forwards;
-}
-.sub {
-  animation-delay: 1.1s;
 }
 .titleRow {
   display: flex;
@@ -85,8 +80,6 @@
   flex: none;
   width: 524px;
   height: 80px;
-  opacity: 0;
-  animation: logoIn 1.1s ease-out 0.9s forwards;
 }
 .fill {
   display: block;
@@ -110,8 +103,30 @@
   display: block;
   width: 145px;
   height: 80px;
+}
+
+/* The logo reveal. The icon (.markBox) and the name (.word) are separate elements, so the
+   icon can later fly to the menu bar; they stay hidden until the script has positioned
+   them and both images are decoded (data-ready), then share one identical animation so
+   they appear as a single logo. Without JS nothing is hidden. */
+:global(html.js) .intro:not([data-ready]) .welcome,
+:global(html.js) .intro:not([data-ready]) .word,
+:global(html.js) .intro:not([data-ready]) .markBox,
+:global(html.js) .intro:not([data-ready]) .sub {
   opacity: 0;
-  animation: logoIn 1.1s ease-out 0.9s forwards;
+}
+.intro[data-ready] .welcome,
+.intro[data-ready] .word,
+.intro[data-ready] .markBox,
+.intro[data-ready] .sub {
+  animation: logoReveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro[data-ready] .word,
+.intro[data-ready] .markBox { animation-delay: 0.12s; }
+.intro[data-ready] .sub { animation-delay: 0.3s; }
+@keyframes logoReveal {
+  from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 .toggle {
@@ -132,6 +147,72 @@
   cursor: pointer;
 }
 
+/* Twinkling stars, night only. */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+:global(:root[data-theme='dark']) .stars { opacity: 1; }
+:global(html.theme-instant) .stars { transition: none; }
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffaf0;
+  animation: twinkle 4s ease-in-out infinite;
+}
+.starBright { box-shadow: 0 0 6px 1px rgba(255, 247, 220, 0.55); }
+/* Sparkling stars: flare up with a little four-point glint, then fade right down. */
+.sparkle {
+  animation-name: sparkle;
+  animation-timing-function: ease-in-out;
+}
+.sparkle::before,
+.sparkle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 235, 0.95), transparent);
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+.sparkle::before { width: 900%; height: 1px; }
+.sparkle::after { width: 1px; height: 900%; background: linear-gradient(180deg, transparent, rgba(255, 250, 235, 0.95), transparent); }
+@keyframes sparkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.35); box-shadow: 0 0 8px 2px rgba(255, 247, 220, 0.75); }
+  60% { opacity: 0.85; transform: scale(1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: var(--dim, 0.5); }
+}
+
+/* The moon rises from behind the hills when the page goes dark, and sets when it goes light. */
+.moon {
+  opacity: 0;
+  transform: translateY(22%);
+}
+:global(:root[data-theme='dark']) .moon {
+  animation: moonRise 2s cubic-bezier(0.22, 0.7, 0.2, 1) 0.2s both;
+}
+:global(:root.theme-switching[data-theme='light']) .moon {
+  animation: moonSet 0.8s ease-in both;
+}
+@keyframes moonRise {
+  from { opacity: 0; transform: translateY(22%); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes moonSet {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(12%); }
+}
+
 @keyframes introFade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -146,5 +227,7 @@
   .word,
   .welcome,
   .sub,
-  .markBox { animation: none; opacity: 1; }
+  .markBox { animation: none !important; opacity: 1 !important; }
+  :global(:root[data-theme='dark']) .moon { animation: none; opacity: 1; transform: none; }
+  .star { animation: none; }
 }

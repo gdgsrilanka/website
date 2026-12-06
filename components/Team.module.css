@@ -1,0 +1,87 @@
+.section {
+  padding-block: 112px;
+}
+
+.heading {
+  margin-bottom: 36px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.card {
+  height: 100%;
+  padding: 20px;
+}
+
+.portrait {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  color: var(--primary);
+  background: var(--primary-tint);
+  border-radius: 18px;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.copy h3 {
+  overflow-wrap: anywhere;
+}
+
+.copy .role {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.message {
+  padding: 28px;
+  color: var(--text3);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 80px;
+  }
+}
+
+@media (forced-colors: active) {
+  .portrait {
+    border: 1px solid currentColor;
+  }
+}

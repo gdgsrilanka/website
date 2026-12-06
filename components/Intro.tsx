@@ -22,6 +22,31 @@ const IMG_H = 3002;
 const SKY_PAD = 1120;
 const SPIRE_ROW = 704; // stupa spire tip, in artwork rows below the padding
 
+// Night-sky stars: a fixed pseudo-random field (seeded, so server and browser render the
+// same thing). Positions are % of the scene; anything low enough to fall behind the hills
+// is simply hidden by the hill layers in front.
+const STARS = (() => {
+  let seed = 20261219;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  return Array.from({ length: 110 }, () => {
+    const big = rnd() < 0.12;
+    const sparkle = rnd() < 0.2; // about one in five flares and glints
+    return {
+      sparkle,
+      left: +(rnd() * 100).toFixed(2),
+      top: +(Math.pow(rnd(), 1.35) * 62).toFixed(2), // denser higher up
+      size: +(big ? 2.2 + rnd() * 1.2 : 1 + rnd() * 1.1).toFixed(2),
+      glow: big,
+      delay: +(rnd() * 6).toFixed(2),
+      duration: +(sparkle ? 1.8 + rnd() * 2.2 : 2.5 + rnd() * 4).toFixed(2),
+      dim: +(0.35 + rnd() * 0.5).toFixed(2),
+    };
+  });
+})();
+
 // How far each layer drifts per pixel scrolled (higher = further away).
 const SPEED: Record<string, number> = { sky: 0.6, far: 0.42, title: 0.85, land: 0.22, fore: 0 };
 
@@ -171,6 +196,28 @@ export default function Intro() {
     window.addEventListener('resize', onResize);
     let alive = true;
     document.fonts?.ready.then(() => alive && onResize());
+
+    // Reveal the logo as one: wait until the icon and the name are decoded and placed, and
+    // the scene has mostly faded in, then flip data-ready so both run the same animation.
+    const started = performance.now();
+    const logoImgs = Array.from(scene.querySelectorAll<HTMLImageElement>('img')).filter(
+      (img) => img.src.includes('gdg-sri-lanka-mark') || img.src.includes('gdg-sri-lanka-wordmark'),
+    );
+    const reveal = () => {
+      if (!alive || scene.dataset.ready) return;
+      layout();
+      geo = null;
+      paint(window.scrollY);
+      scene.dataset.ready = '1';
+    };
+    Promise.all([
+      ...logoImgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())),
+      document.fonts?.ready ?? Promise.resolve(),
+    ]).then(() => {
+      const wait = Math.max(0, 700 - (performance.now() - started));
+      window.setTimeout(reveal, wait);
+    });
+    const fallback = window.setTimeout(reveal, 2500); // never leave the logo hidden
     // Re-measure once the icon's fade-in has settled.
     const t = window.setTimeout(() => {
       geo = null;
@@ -182,6 +229,7 @@ export default function Intro() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.clearTimeout(t);
+      window.clearTimeout(fallback);
     };
   }, []);
 
@@ -194,6 +242,32 @@ export default function Intro() {
             <img className="scene-day" src={`/images/scene/day-${l.key}.webp`} alt="" decoding="async" fetchPriority={l.key === 'land' ? 'high' : 'auto'} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="scene-night" src={`/images/scene/night-${l.key}.webp`} alt="" decoding="async" />
+            {l.key === 'sky' && (
+              // The moon is its own image so it can rise when the page switches to dark mode.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className={styles.moon} src="/images/scene/night-moon.webp" alt="" decoding="async" />
+            )}
+            {l.key === 'sky' && (
+              <div className={styles.stars} aria-hidden="true">
+                {STARS.map((s, i) => (
+                  <span
+                    key={i}
+                    className={[styles.star, s.glow && styles.starBright, s.sparkle && styles.sparkle].filter(Boolean).join(' ')}
+                    style={
+                      {
+                        left: `${s.left}%`,
+                        top: `${s.top}%`,
+                        width: s.size,
+                        height: s.size,
+                        animationDelay: `${s.delay}s`,
+                        animationDuration: `${s.duration}s`,
+                        '--dim': s.dim,
+                      } as React.CSSProperties
+                    }
+                  />
+                ))}
+              </div>
+            )}
           </div>
         ))}
 
