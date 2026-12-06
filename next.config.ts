@@ -1,9 +1,8 @@
 import type { NextConfig } from 'next';
 
-// Static export: `npm run build` writes a plain static site to `out/`,
-// ready for Firebase Hosting, GitHub Pages, Netlify or any static host.
+// Firebase App Hosting packages the traced standalone server output.
 const nextConfig: NextConfig = {
-  output: 'export',
+  output: 'standalone',
   images: { unoptimized: true },
   trailingSlash: true,
 };

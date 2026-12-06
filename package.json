@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve@latest out",
+    "start": "next start",
     "lint": "tsc --noEmit",
     "test:community": "node --experimental-strip-types --test tests/community-date.test.mjs"
   },
