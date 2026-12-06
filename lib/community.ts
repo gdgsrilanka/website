@@ -11,6 +11,8 @@ export type PublicCommunityEvent = {
   venue: string;
   timezone: string;
   state: 'ongoing' | 'upcoming';
+  actionUrl?: string;
+  actionLabel?: 'tickets' | 'details';
 };
 
 export type RegisteredCommunityMember = {
@@ -56,7 +58,11 @@ function isPublicEvent(value: unknown): value is PublicCommunityEvent {
     ISO_DATE.test(value.endDate) &&
     typeof value.venue === 'string' &&
     typeof value.timezone === 'string' &&
-    (value.state === 'ongoing' || value.state === 'upcoming')
+    (value.state === 'ongoing' || value.state === 'upcoming') &&
+    (value.actionUrl === undefined || isSafePublicUrl(value.actionUrl)) &&
+    (value.actionLabel === undefined ||
+      value.actionLabel === 'tickets' ||
+      value.actionLabel === 'details')
   );
 }
 

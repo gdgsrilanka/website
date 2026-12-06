@@ -130,6 +130,19 @@ export default function Events() {
                     {event.description && (
                       <p className={styles.description}>{event.description}</p>
                     )}
+                    {event.actionUrl && (
+                      <a
+                        className={`btn btn-primary ${styles.action}`}
+                        href={event.actionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {event.actionLabel === 'tickets'
+                          ? 'Get tickets'
+                          : 'More details'}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

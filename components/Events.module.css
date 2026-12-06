@@ -108,6 +108,11 @@
   line-height: 1.6;
 }
 
+.action {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .empty,
 .error {
   color: var(--text3);
