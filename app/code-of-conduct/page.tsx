@@ -26,7 +26,6 @@ const contents = [
   ['response', 'How organizers may respond'],
   ['scope', 'Where this policy applies'],
   ['partners', 'Partners and exhibitors'],
-  ['attribution', 'Sources and attribution'],
 ] as const;
 
 const principles = [
@@ -203,25 +202,6 @@ export default function CodeOfConductPage() {
               </p>
             </section>
 
-            <section id="attribution" className={styles.attribution}>
-              <p className="kicker">// source material</p>
-              <h2>Sources and attribution</h2>
-              <p>
-                This policy was adapted for GDG Sri Lanka from the official Google Developer Groups Event Code of Conduct and Anti-Harassment Policy template, which is released under Creative Commons Zero, and informed by Google’s event policy presentation.
-              </p>
-              <ul className={styles.sources}>
-                <li>
-                  <a href="https://support.google.com/developergroups/answer/3340512?hl=en" target="_blank" rel="noreferrer">
-                    Official GDG Code of Conduct template ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="https://developers.google.com/events/gdd-india/code-of-conduct" target="_blank" rel="noreferrer">
-                    Google Developer Days India Code of Conduct ↗
-                  </a>
-                </li>
-              </ul>
-            </section>
           </article>
         </div>
       </main>
