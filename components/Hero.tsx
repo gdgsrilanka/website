@@ -1,7 +1,6 @@
 import Photo from './Photo';
-import Icon from './Icon';
-import Countdown from './Countdown';
-import { nextEvent, joinUrl } from '@/data/site';
+import NextUp from './NextUp';
+import { joinUrl } from '@/data/site';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -25,21 +24,26 @@ export default function Hero() {
       </div>
 
       <div className={styles.collage}>
-        <Photo className={styles.c1} label="Hero photo · DevFest crowd" />
-        <Photo className={styles.c2} label="Speaker on stage" />
-        <Photo className={styles.c3} label="Codelab / hands-on" />
-        <div className={styles.next}>
-          <div className={styles.nextTop}>
-            <span className={`kicker ${styles.nextKicker}`}>// next up</span>
-            <Countdown className={styles.pill} date={nextEvent.date} label={nextEvent.dateLabel} />
-          </div>
-          <p className={styles.nextTitle}>{nextEvent.title}</p>
-          <p className={styles.nextMeta}>
-            <Icon name="calendar" size={18} />
-            {nextEvent.dateLabel} · {nextEvent.venue}
-          </p>
-          <a href={nextEvent.ticketUrl} className={`link-arrow ${styles.nextLink}`}>Get your ticket →</a>
-        </div>
+        <Photo
+          className={styles.c1}
+          src="/images/gallery/devfest-2025-group.webp"
+          label="The community at DevFest Sri Lanka 2025"
+          sizes="(max-width: 640px) 100vw, (max-width: 1100px) 60vw, 32vw"
+          preload
+        />
+        <Photo
+          className={styles.c2}
+          src="/images/gallery/build-with-ai-2025-speaker.webp"
+          label="A talk at Build with AI Sri Lanka 2025"
+          sizes="(max-width: 1100px) 40vw, 18vw"
+        />
+        <Photo
+          className={styles.c3}
+          src="/images/gallery/devfest-2024-codelabs.webp"
+          label="Codelabs at DevFest Sri Lanka 2024"
+          sizes="(max-width: 1100px) 40vw, 22vw"
+        />
+        <NextUp />
       </div>
     </section>
   );

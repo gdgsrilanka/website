@@ -45,11 +45,19 @@ export function GdgLockup({ markProps }: { markProps?: Record<string, string> })
   );
 }
 
-/** A full official lockup for a community, at a given height. */
+/**
+ * A full official lockup for a community, up to a given height. It scales down as a whole
+ * (never squashed) when its container is narrower: with width and height both `auto`,
+ * the browser keeps the image's proportions while honouring max-width and max-height.
+ */
 export function CommunityLogo({ base, name, height }: { base: string; name: string; height: number }) {
   return (
-    <span style={{ display: 'inline-block', height }}>
-      <Themed base={base} alt={name} style={{ height, width: 'auto', display: 'block' }} />
+    <span style={{ display: 'block', maxWidth: '100%' }}>
+      <Themed
+        base={base}
+        alt={name}
+        style={{ display: 'block', width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: height }}
+      />
     </span>
   );
 }

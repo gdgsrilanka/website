@@ -167,6 +167,8 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Photo placeholders ---------- */
 .ph {
+  position: relative;
+  overflow: hidden;
   background-color: var(--ph);
   background-image: repeating-linear-gradient(135deg, var(--ph-stripe) 0 12px, transparent 12px 24px);
   border: 1px solid var(--line);
@@ -177,10 +179,33 @@ a:hover { text-decoration: underline; }
 .ph img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .ph.has-photo { padding: 0; background: none; }
 
-/* ---------- Day / night artwork ---------- */
-.scene-day, .scene-night { transition: opacity 1s ease; }
-:root[data-theme='dark'] .scene-day { opacity: 0; }
-:root[data-theme='light'] .scene-night { opacity: 0; }
+/* ---------- Switching themes ---------- */
+/* The new theme is revealed by a growing circle from the switch (ThemeToggle.tsx):
+   no cross-fade, the old page simply stays underneath until it's covered. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* During the reveal, land the scene's day/night images at once (no slow cross-fade). */
+html.theme-instant .scene-day,
+html.theme-instant .scene-night { transition: none !important; }
+/* Fallback for browsers without view transitions */
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, opacity 1s ease !important;
+}
+
+/* ---------- Day / night artwork ----------
+   Night images sit on top of day images. The incoming scene fades over the outgoing one,
+   which stays solid underneath, so the sky never dips to a gap mid-switch. */
+:root[data-theme='light'] .scene-day { opacity: 1; transition: opacity 0s; }
+:root[data-theme='light'] .scene-night { opacity: 0; transition: opacity 1.1s ease; }
+:root[data-theme='dark'] .scene-night { opacity: 1; transition: opacity 1.1s ease; }
+:root[data-theme='dark'] .scene-day { opacity: 0; transition: opacity 0s 1.1s; }
 
 @media (max-width: 640px) {
   .container { padding-inline: 20px; }

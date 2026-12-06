@@ -15,11 +15,9 @@ export const nextEvent = {
   image: '', // e.g. '/images/events/devfest-2026.jpg'
 };
 
-export const stats: { label: string; value: string; tone: Tone }[] = [
-  { label: 'Community members', value: '[#]', tone: 'blue' },
-  { label: 'Events hosted', value: '[#]', tone: 'green' },
-  { label: 'Speakers on our stages', value: '[#]', tone: 'yellow' },
-  { label: 'Years of community', value: '[#]', tone: 'red' },
+export const stats: { label: string; value: number; suffix: string; tone: Tone; startYear?: number }[] = [
+  { label: 'Community members', value: 20_000, suffix: '+', tone: 'blue' },
+  { label: 'Years of community', value: 17, suffix: ' years', tone: 'red', startYear: 2009 },
 ];
 
 export const whatWeDo: { title: string; body: string; tone: Tone; icon: 'mic' | 'code' | 'flag' | 'people' }[] = [
@@ -29,22 +27,88 @@ export const whatWeDo: { title: string; body: string; tone: Tone; icon: 'mic' | 
   { title: 'Women Techmakers', body: "Programs, mentoring and International Women's Day events that grow representation in tech.", tone: 'red', icon: 'people' },
 ];
 
-// Technologies we talk about. To show an official logo, put the file in
-// public/images/tech/ (SVG or PNG from the product's brand page) and set `logo`,
-// e.g. logo: '/images/tech/flutter.svg'. Without a logo a neutral tile is shown.
-export const technologies: { name: string; blurb: string; logo?: string }[] = [
-  { name: 'Gemini & Google AI', blurb: 'Gemini API, Google AI Studio and building with generative AI.' },
-  { name: 'Android', blurb: 'Modern Android apps with Jetpack Compose and Material 3.' },
-  { name: 'Kotlin', blurb: 'The language of modern Android, and of Kotlin Multiplatform.' },
-  { name: 'Flutter', blurb: 'One codebase for mobile, web and desktop apps.' },
-  { name: 'Dart', blurb: 'The language behind Flutter, fast on every platform.' },
-  { name: 'Firebase', blurb: 'Auth, Firestore, Hosting and Genkit for full-stack apps.' },
-  { name: 'Google Cloud', blurb: 'Cloud Run, Vertex AI, BigQuery and running apps at scale.' },
-  { name: 'TensorFlow & Keras', blurb: 'Machine learning, from first model to production.' },
-  { name: 'Web & Chrome', blurb: 'The open web platform, Chrome DevTools and web performance.' },
-  { name: 'Angular', blurb: 'Building fast, scalable web apps with Angular.' },
-  { name: 'Go', blurb: 'Simple, reliable backends and cloud-native tooling.' },
-  { name: 'Google Maps Platform', blurb: 'Maps, routes and places in your apps.' },
+type TechnologyLogo = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+type Technology = {
+  name: string;
+  blurb: string;
+  logo: TechnologyLogo;
+  // Product marks without an approved public wordmark are paired with a plain-text name.
+  logoLabel?: string;
+  secondaryLogo?: TechnologyLogo;
+};
+
+// Current full-colour marks and lockups from each product's official brand resources.
+export const technologies: Technology[] = [
+  {
+    name: 'Gemini & Google AI',
+    blurb: 'Gemini API, Google AI Studio and building with generative AI.',
+    logo: { src: '/images/tech/gemini.webp', width: 128, height: 128 },
+    logoLabel: 'Gemini',
+  },
+  {
+    name: 'Android',
+    blurb: 'Modern Android apps with Jetpack Compose and Material 3.',
+    logo: { src: '/images/tech/android.svg', width: 152, height: 89 },
+    logoLabel: 'Android',
+  },
+  {
+    name: 'Kotlin',
+    blurb: 'The language of modern Android, and of Kotlin Multiplatform.',
+    logo: { src: '/images/tech/kotlin.svg', width: 174, height: 48 },
+  },
+  {
+    name: 'Flutter',
+    blurb: 'One codebase for mobile, web and desktop apps.',
+    logo: { src: '/images/tech/flutter.svg', width: 585, height: 170 },
+  },
+  {
+    name: 'Dart',
+    blurb: 'The language behind Flutter, fast on every platform.',
+    logo: { src: '/images/tech/dart.svg', width: 470, height: 150 },
+  },
+  {
+    name: 'Firebase',
+    blurb: 'Auth, Firestore, Hosting and Genkit for full-stack apps.',
+    logo: { src: '/images/tech/firebase.svg', width: 749, height: 205 },
+  },
+  {
+    name: 'Google Cloud',
+    blurb: 'Cloud Run, Vertex AI, BigQuery and running apps at scale.',
+    logo: { src: '/images/tech/google-cloud.svg', width: 1110, height: 192 },
+  },
+  {
+    name: 'TensorFlow & Keras',
+    blurb: 'Machine learning, from first model to production.',
+    logo: { src: '/images/tech/tensorflow.svg', width: 286, height: 64 },
+    secondaryLogo: { src: '/images/tech/keras.png', width: 1200, height: 348 },
+  },
+  {
+    name: 'Web & Chrome',
+    blurb: 'The open web platform, Chrome DevTools and web performance.',
+    logo: { src: '/images/tech/chrome.webp', width: 128, height: 128 },
+    logoLabel: 'Google Chrome',
+  },
+  {
+    name: 'Angular',
+    blurb: 'Building fast, scalable web apps with Angular.',
+    logo: { src: '/images/tech/angular.png', width: 2560, height: 800 },
+  },
+  {
+    name: 'Go',
+    blurb: 'Simple, reliable backends and cloud-native tooling.',
+    logo: { src: '/images/tech/go.svg', width: 207, height: 78 },
+  },
+  {
+    name: 'Google Maps Platform',
+    blurb: 'Maps, routes and places in your apps.',
+    logo: { src: '/images/tech/google-maps.webp', width: 192, height: 192 },
+    logoLabel: 'Google Maps',
+  },
 ];
 
 export const upcoming: { month: string; day: string; kind: string; tone: Tone; title: string; meta: string; url?: string }[] = [
@@ -64,15 +128,67 @@ export const pastEvents: { year: string; kind: string; tone: Tone; title: string
 export const yearFilters = ['All', '2025', '2024', '2023', '2022', 'Earlier'];
 
 // span: [columns, rows] in the gallery grid
-export const gallery: { label: string; span: [number, number]; image?: string }[] = [
-  { label: 'DevFest keynote crowd', span: [2, 2] },
-  { label: 'Codelab tables', span: [1, 1] },
-  { label: 'Volunteer team photo', span: [1, 2] },
-  { label: 'Speaker Q&A', span: [1, 1] },
-  { label: 'Women Techmakers panel', span: [2, 1] },
-  { label: 'Swag & stickers', span: [1, 1] },
-  { label: 'Early meetup, archive photo', span: [1, 1] },
-  { label: 'Group photo, all chapters', span: [2, 1] },
+export const gallery: { label: string; span: [number, number]; image: string; url: string }[] = [
+  {
+    label: 'Build with AI Sri Lanka 2025 community group',
+    span: [2, 2],
+    image: '/images/gallery/build-with-ai-2025-group.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1159136329578282&type=3',
+  },
+  {
+    label: 'Attendee welcome desk at DevFest Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/devfest-2025-welcome-desk.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Build with AI Sri Lanka 2025 speaker session',
+    span: [1, 2],
+    image: '/images/gallery/build-with-ai-2025-speaker.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1159136329578282&type=3',
+  },
+  {
+    label: 'Community sticker station at DevFest Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/devfest-2025-sticker-station.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Audience at DevFest Sri Lanka 2025',
+    span: [2, 1],
+    image: '/images/gallery/devfest-2025-audience.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Swag pickup at DevFest Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/devfest-2025-swag-pickup.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Networking at Build with AI Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/build-with-ai-2025-networking.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1159136329578282&type=3',
+  },
+  {
+    label: 'Attendees at DevFest Sri Lanka 2025',
+    span: [2, 1],
+    image: '/images/gallery/devfest-2025-attendees.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Community check-in at DevFest Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/devfest-2025-check-in.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
+  {
+    label: 'Community conversations at DevFest Sri Lanka 2025',
+    span: [1, 1],
+    image: '/images/gallery/devfest-2025-community.webp',
+    url: 'https://www.facebook.com/media/set/?set=a.1342263674598879&type=3',
+  },
 ];
 
 // `logo` is the file base name in public/images/logos (from github.com/gdgsrilanka/brand-assets);
@@ -86,28 +202,42 @@ export const chapters: { name: string; body: string; logo: string; url: string }
 export const involvement: { title: string; body: string; tone: Tone; icon: 'mic' | 'heart' | 'handshake'; url: string }[] = [
   { title: 'Speak', body: 'Submit a talk to our call for papers.', tone: 'blue', icon: 'mic', url: '#involved' },
   { title: 'Volunteer', body: 'Help on the day or join an organising team.', tone: 'green', icon: 'heart', url: '#involved' },
-  { title: 'Partner', body: 'Sponsor DevFest or host a meetup.', tone: 'yellow', icon: 'handshake', url: '#involved' },
+  { title: 'Partner', body: 'Sponsor DevFest or host a meetup.', tone: 'yellow', icon: 'handshake', url: '#partners' },
 ];
 
-export const joinUrl = '#join'; // e.g. the chapter page on gdg.community.dev
+export const joinUrl = '/#membership';
 
 export const hashtags = ['#DevFest', '#DevFestSriLanka', '#DevFestColombo', '@googledevs', 'GDG Sri Lanka'];
 
 export const footerLinks: { heading: string; links: { label: string; url: string }[] }[] = [
-  { heading: 'Community', links: [ { label: 'About us', url: '#about' }, { label: 'Chapters', url: '#chapters' }, { label: 'Code of conduct', url: '#involved' } ] },
-  { heading: 'Events', links: [ { label: 'Upcoming', url: '#events' }, { label: 'Past events', url: '#archive' }, { label: 'Gallery', url: '#gallery' } ] },
-  { heading: 'Get involved', links: [ { label: 'Speak', url: '#involved' }, { label: 'Volunteer', url: '#involved' }, { label: 'Partner with us', url: '#involved' } ] },
-  { heading: 'Follow', links: [ { label: '[LinkedIn]', url: '#top' }, { label: '[Facebook]', url: '#top' }, { label: '[YouTube]', url: '#top' } ] },
+  { heading: 'Community', links: [ { label: 'About us', url: '/#about' }, { label: 'Chapters', url: '/#chapters' }, { label: 'Team', url: '/#team' }, { label: 'Partners', url: '/#partners' }, { label: 'Code of conduct', url: '/code-of-conduct/' } ] },
+  { heading: 'Events', links: [ { label: 'Upcoming', url: '/#events' }, { label: 'Gallery', url: '/#gallery' } ] },
+  { heading: 'Get involved', links: [ { label: 'Speak', url: '/#involved' }, { label: 'Volunteer', url: '/#involved' }, { label: 'Partner with us', url: '/#partners' } ] },
+  {
+    heading: 'Follow',
+    links: [
+      { label: 'Facebook', url: 'https://www.facebook.com/GDGSriLanka/' },
+      { label: 'X / Twitter', url: 'https://twitter.com/GDGLK' },
+      { label: 'Instagram', url: 'https://www.instagram.com/gdgsrilanka' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/company/gdglk' },
+      { label: 'YouTube', url: 'https://www.youtube.com/c/GDGSriLankaChapter' },
+      { label: 'GitHub', url: 'https://github.com/GDGSriLanka' },
+      { label: 'Medium', url: 'https://medium.com/gdgsrilanka' },
+    ],
+  },
 ];
 
 export const navLinks = [
-  { label: 'About', url: '#about' },
-  { label: 'Technologies', url: '#technologies' },
-  { label: 'Events', url: '#events' },
-  { label: 'Past events', url: '#archive' },
-  { label: 'Gallery', url: '#gallery' },
-  { label: 'Chapters', url: '#chapters' },
-  { label: 'Get involved', url: '#involved' },
+  { label: 'About', url: '/#about' },
+  { label: 'Technologies', url: '/#technologies' },
+  { label: 'Events', url: '/#events' },
+
+  { label: 'Gallery', url: '/#gallery' },
+  { label: 'Chapters', url: '/#chapters' },
+  { label: 'Team', url: '/#team' },
+  { label: 'Partners', url: '/#partners' },
+  { label: 'Code of conduct', url: '/code-of-conduct/' },
+  { label: 'Get involved', url: '/#involved' },
 ];
 
 export const toneColor: Record<Tone, string> = {

@@ -1,20 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from 'next/image';
 import { technologies } from '@/data/site';
 import styles from './Technologies.module.css';
-
-const tones = ['blue', 'red', 'yellow', 'green'] as const;
-const tint = { blue: 'primary-tint', red: 'red-tint', yellow: 'yellow-tint', green: 'green-tint' } as const;
-
-// Two-letter monogram for technologies that don't have a logo file yet.
-const monogram = (name: string) =>
-  name
-    .replace(/&/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase();
 
 export default function Technologies() {
   return (
@@ -26,26 +12,53 @@ export default function Technologies() {
           Talks, codelabs and study jams across the Google developer ecosystem — from AI and cloud to mobile and the web.
         </p>
       </div>
-      <ul className={styles.grid}>
-        {technologies.map((t, i) => (
+      <ul className={styles.grid} role="list">
+        {technologies.map((t) => (
           <li key={t.name} className={styles.item}>
-            {t.logo ? (
-              <span className={styles.logo}>
-                <img src={t.logo} alt="" />
-              </span>
-            ) : (
-              <span
-                className={`${styles.logo} ${styles.mono} tone-${tones[i % tones.length]}`}
-                style={{ background: `var(--${tint[tones[i % tones.length]]})` }}
-                aria-hidden="true"
-              >
-                {monogram(t.name)}
-              </span>
-            )}
-            <span className={styles.text}>
-              <span className={styles.name}>{t.name}</span>
-              <span className={styles.blurb}>{t.blurb}</span>
-            </span>
+            <div className={styles.logoStage} aria-hidden="true">
+              {t.logoLabel ? (
+                <div className={styles.markLockup}>
+                  <Image
+                    className={styles.mark}
+                    src={t.logo.src}
+                    width={t.logo.width}
+                    height={t.logo.height}
+                    alt=""
+                  />
+                  <span className={styles.brandName}>{t.logoLabel}</span>
+                </div>
+              ) : t.secondaryLogo ? (
+                <div className={styles.logoPair}>
+                  <Image
+                    className={styles.pairedLogo}
+                    src={t.logo.src}
+                    width={t.logo.width}
+                    height={t.logo.height}
+                    alt=""
+                  />
+                  <span className={styles.divider} />
+                  <Image
+                    className={styles.pairedLogo}
+                    src={t.secondaryLogo.src}
+                    width={t.secondaryLogo.width}
+                    height={t.secondaryLogo.height}
+                    alt=""
+                  />
+                </div>
+              ) : (
+                <Image
+                  className={styles.wordmark}
+                  src={t.logo.src}
+                  width={t.logo.width}
+                  height={t.logo.height}
+                  alt=""
+                />
+              )}
+            </div>
+            <div className={styles.text}>
+              <h3 className={styles.name}>{t.name}</h3>
+              <p className={styles.blurb}>{t.blurb}</p>
+            </div>
           </li>
         ))}
       </ul>

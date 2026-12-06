@@ -47,13 +47,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className={styles.art}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="scene-day" src="/images/footer-day.webp" loading="lazy"
-          alt="Illustrated Sri Lankan landmarks by day: Lotus Tower, Galle lighthouse, Sigiriya, Ruwanwelisaya, Temple of the Tooth, Nine Arch Bridge and Adam's Peak" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="scene-night" src="/images/footer-night.webp" loading="lazy" alt="The same Sri Lankan landmarks at night under a crescent moon" />
-      </div>
+      {/* Golden lotus-petal border, tiled across the full width, above the maroon bar */}
+      <div className={`${styles.petals} ${styles.petalsBottom}`} aria-hidden="true" />
 
       <div className={styles.bar}>
         <div className={`container ${styles.barInner}`}>

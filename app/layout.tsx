@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1b1c1e',
+  themeColor: '#ffffff',
 };
 
-// Runs before first paint: saved theme, else the device setting. Avoids a light/dark flash.
-const themeScript = `(function(){var t='dark';try{var s=localStorage.getItem('gdgsl-theme');if(s==='light'||s==='dark')t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js');})();`;
+// Runs before first paint: the visitor's saved theme, else light (the default). Avoids a flash.
+const themeScript = `(function(){var t='light';try{var s=localStorage.getItem('gdgsl-theme');if(s==='light'||s==='dark')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js');})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

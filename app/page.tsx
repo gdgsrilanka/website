@@ -4,10 +4,11 @@ import Hero from '@/components/Hero';
 import Stats from '@/components/Stats';
 import About from '@/components/About';
 import Technologies from '@/components/Technologies';
-import Events from '@/components/Events';
-import PastEvents from '@/components/PastEvents';
+import Events, { JoinCommunity } from '@/components/Events';
 import Gallery from '@/components/Gallery';
 import Chapters from '@/components/Chapters';
+import Team from '@/components/Team';
+import Partners from '@/components/Partners';
 import GetInvolved from '@/components/GetInvolved';
 import Footer from '@/components/Footer';
 
@@ -22,9 +23,11 @@ export default function Home() {
         <About />
         <Technologies />
         <Events />
-        <PastEvents />
+        <JoinCommunity />
         <Gallery />
         <Chapters />
+        <Team />
+        <Partners />
         <GetInvolved />
       </main>
       <Footer />
