@@ -135,14 +135,22 @@ export default function Nav({
             className={`${styles.links} ${!nativePopover && menuOpen ? styles.fallbackOpen : ''}`}
             popover={wide ? undefined : 'auto'}
           >
-            {navLinks.map((link) => (
+            <li className={styles.menuHeading}>
+              <span>// explore</span>
+              <strong>GDG Sri Lanka</strong>
+            </li>
+            {navLinks.map((link, index) => (
               <li key={link.url + link.label}>
                 <a
                   href={link.url}
                   aria-current={link.url === currentPath ? 'page' : undefined}
                   onClick={closeMenu}
                 >
-                  {link.label}
+                  <span className={styles.menuIndex} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.linkLabel}>{link.label}</span>
+                  <span className={styles.linkArrow} aria-hidden="true">→</span>
                 </a>
               </li>
             ))}
