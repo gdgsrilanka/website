@@ -12,8 +12,8 @@ export default function Preloader() {
   useEffect(() => {
     const startedAt = performance.now();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const countDuration = reduceMotion ? 300 : 1600;
-    const exitDuration = reduceMotion ? 0 : 360;
+    const countDuration = reduceMotion ? 300 : 3000;
+    const exitDuration = reduceMotion ? 0 : 520;
     let assetsReady = document.readyState === 'complete';
     let hasCompleted = false;
     let frame = 0;
@@ -27,7 +27,9 @@ export default function Preloader() {
     if (!assetsReady) window.addEventListener('load', markAssetsReady, { once: true });
 
     const tick = (now: number) => {
-      const timedProgress = Math.min(100, Math.floor(((now - startedAt) / countDuration) * 100));
+      const elapsedRatio = Math.min(1, (now - startedAt) / countDuration);
+      const easedRatio = elapsedRatio * elapsedRatio * (3 - 2 * elapsedRatio);
+      const timedProgress = Math.min(100, Math.floor(easedRatio * 100));
       const nextProgress = assetsReady ? timedProgress : Math.min(95, timedProgress);
       setProgress((current) => Math.max(current, nextProgress));
 
@@ -37,7 +39,7 @@ export default function Preloader() {
         exitTimer = window.setTimeout(() => {
           setPhase('leaving');
           removeTimer = window.setTimeout(() => setPhase('done'), exitDuration);
-        }, reduceMotion ? 80 : 220);
+        }, reduceMotion ? 80 : 320);
         return;
       }
 
@@ -85,9 +87,18 @@ export default function Preloader() {
             fetchPriority="high"
             draggable={false}
           />
-          <div className={styles.counter}>
-            <span>{progress}</span><span className={styles.percent}>%</span>
-          </div>
+        </div>
+        <div className={styles.status} aria-hidden="true">
+          <span className={styles.label}>Loading GDG Sri Lanka</span>
+          <span className={styles.counter}>
+            {progress}<span className={styles.percent}>%</span>
+          </span>
+        </div>
+        <div className={styles.progressTrack} aria-hidden="true">
+          <span
+            className={styles.progressFill}
+            style={{ transform: `scaleX(${progress / 100})` }}
+          />
         </div>
         <progress
           className="sr-only"
@@ -96,7 +107,6 @@ export default function Preloader() {
           aria-label="Loading GDG Sri Lanka"
           aria-valuetext={`${progress}% loaded`}
         />
-        <p className={styles.label}>Loading GDG Sri Lanka</p>
       </div>
     </div>
   );

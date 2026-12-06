@@ -17,8 +17,8 @@
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    visibility 0s linear 360ms;
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 520ms;
 }
 
 .leaving {
@@ -31,13 +31,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  width: min(78vw, 420px);
+  gap: 12px;
   text-align: center;
 }
 
 .lotus {
   position: relative;
-  width: min(74vw, 420px);
+  width: 100%;
   aspect-ratio: 1;
   filter: drop-shadow(0 14px 32px var(--shadow));
 }
@@ -56,41 +57,65 @@
 }
 
 .counter {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  min-width: 92px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--nav-bg);
-  box-shadow: 0 10px 34px var(--shadow);
   color: var(--strong);
-  font-size: clamp(32px, 8vw, 46px);
+  font-size: clamp(28px, 7vw, 42px);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   line-height: 1;
-  transform: translate(-50%, -50%);
-  backdrop-filter: blur(12px);
 }
 
 .percent {
-  margin-left: 2px;
+  margin-left: 3px;
   font-size: 0.42em;
   letter-spacing: 0;
 }
 
+.status {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: 4px;
+}
+
 .label {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-align: left;
   text-transform: uppercase;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes rotateClockwise {
@@ -102,8 +127,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .outer { animation: rotateClockwise 7s linear infinite; }
-  .inner { animation: rotateAnticlockwise 5s linear infinite; }
+  .content { animation: contentReveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .outer { animation: rotateClockwise 18s linear infinite; }
+  .inner { animation: rotateAnticlockwise 12s linear infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,7 +138,9 @@
 
 @media (forced-colors: active) {
   .preloader { background: Canvas; color: CanvasText; }
-  .counter { background: Canvas; border-color: CanvasText; color: CanvasText; }
+  .counter { color: CanvasText; }
+  .progressTrack { background: CanvasText; }
+  .progressFill { background: CanvasText; }
 }
 
 :global(html:not(.js)) .preloader {
