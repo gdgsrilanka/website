@@ -1,0 +1,7 @@
+.chapters { display: flex; flex-direction: column; gap: 36px; }
+.list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.chapter { padding: 36px 32px 32px; gap: 20px; }
+/* clear space: at least the mark's height above and below the logo */
+.logo { display: flex; align-items: center; min-height: 48px; margin-bottom: 12px; }
+.logo img { max-width: 100%; }
+.link { margin-top: auto; }
