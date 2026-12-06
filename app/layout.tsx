@@ -18,12 +18,12 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
-// Runs before first paint: the visitor's saved theme, else light (the default). Avoids a flash.
-const themeScript = `(function(){var t='light';try{var s=localStorage.getItem('gdgsl-theme');if(s==='light'||s==='dark')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js');})();`;
+// Runs before first paint: use the saved mode, or follow the computer by default. Avoids a flash.
+const themeScript = `(function(){var m='system';try{var s=localStorage.getItem('gdgsl-theme');if(s==='system'||s==='light'||s==='dark')m=s;}catch(e){}var t=m;if(m==='system')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.setAttribute('data-theme-mode',m);d.setAttribute('data-theme',t);d.classList.add('js');})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="light" data-theme-mode="system" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
