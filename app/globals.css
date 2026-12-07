@@ -111,7 +111,6 @@ a:hover { text-decoration: underline; }
 .band { background: var(--band); border-block: 1px solid var(--line2); }
 .stack { display: flex; flex-direction: column; }
 
-.kicker { font-family: var(--mono); font-size: 14px; color: var(--muted); }
 .section-head { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
 .section-head.split { max-width: none; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .section-head.split > div { display: flex; flex-direction: column; gap: 14px; max-width: 700px; }

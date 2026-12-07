@@ -37,7 +37,6 @@ export default function Team() {
     <section id="team" className={`band ${styles.section}`}>
       <div className="container">
         <div className={`section-head ${styles.heading}`}>
-          <p className="kicker">// the people behind the community</p>
           <h2 className="h2">Meet the team</h2>
           <p className="lede">Organizers building welcoming spaces for developers across Sri Lanka.</p>
         </div>

@@ -27,12 +27,6 @@ export default function Partners() {
   return (
     <section id="partners" className={`container ${styles.section}`}>
       <div className={`section-head ${styles.heading}`}>
-        <p className={`kicker ${styles.kicker}`}>
-          <span className={styles.headingIcon} aria-hidden="true">
-            <Icon name="handshake" size={26} />
-          </span>
-          // building together
-        </p>
         <h2 className="h2">Our Partners</h2>
         <p className="lede">
           Organizations helping Sri Lanka&apos;s developer community learn, connect and grow.

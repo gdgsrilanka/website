@@ -7,7 +7,6 @@ export default function GetInvolved() {
     <section id="involved" className={`container ${styles.wrap}`}>
       <div id="join" className={styles.box}>
         <div className={styles.pitch}>
-          <p className="kicker">// get involved</p>
           <h2 className={styles.title}>There&apos;s a seat for you.</h2>
           <p className={`lede ${styles.lede}`}>Join as a member, share what you know on stage, help run an event, or partner with us.</p>
           <a href={joinUrl} className={`btn btn-primary btn-lg ${styles.cta}`}>Join on GDG Community</a>

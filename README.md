@@ -52,7 +52,7 @@ The opening scene is made of four depth layers, each with a day and a night vers
 - `land`: the landmarks and the water
 - `fore`: the tea bushes in front
 
-Each image is 3344 × 3002 px (2× for sharp screens) and bottom-aligned. As you scroll, each layer drifts at its own speed (`SPEED` in `Intro.tsx`). The official GDG Sri Lanka logo (with "welcome to" above it) sits between the far hills and the landmarks, so it sinks behind them, while the GDG icon glides into the menu bar. The title's position and size come from the stupa spire's position (`SPIRE_ROW`). If you replace the artwork, update `SPIRE_ROW` to match.
+Each image is 3344 × 3002 px (2× for sharp screens) and bottom-aligned. As you scroll, each layer drifts at its own speed (`SPEED` in `Intro.tsx`). The official GDG Sri Lanka logo sits between the far hills and the landmarks, so it sinks behind them, while the GDG icon glides into the menu bar. The title's position and size come from the stupa spire's position (`SPIRE_ROW`). If you replace the artwork, update `SPIRE_ROW` to match.
 
 ### Logos
 

@@ -55,7 +55,6 @@ export default function Intro() {
   const titleRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
-  const welcomeRef = useRef<HTMLParagraphElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const markWrapRef = useRef<HTMLDivElement>(null);
   const moveRef = useRef<HTMLDivElement>(null);
@@ -66,7 +65,6 @@ export default function Intro() {
     const title = titleRef.current!;
     const word = wordRef.current!;
     const spacer = spacerRef.current!;
-    const welcome = welcomeRef.current!;
     const sub = subRef.current!;
     const markWrap = markWrapRef.current!;
     const move = moveRef.current!;
@@ -83,8 +81,7 @@ export default function Intro() {
 
     // Lay out the official GDG Sri Lanka lockup in the sky above the stupa spire, sized for
     // the current screen. The mark is a separate fixed element (so it can fly to the menu bar);
-    // a spacer in the lockup row holds its place at the official spacing. "welcome to" sits
-    // above with clear space equal to the mark height, as the brand guidelines ask.
+    // a spacer in the lockup row holds its place at the official spacing.
     function layout() {
       const W = scene.offsetWidth;
       const H = scene.offsetHeight;
@@ -97,17 +94,15 @@ export default function Intro() {
 
       // h = lockup height (= mark height)
       let h = Math.min(104, Math.max(34, W * 0.052));
-      // Balanced stack: small spaced label · logo · caption, centred, with gaps tied to h.
-      const welcomeFor = (h: number) => Math.min(18, Math.max(11, h * 0.19));
+      // Balanced logo and caption, centred, with a gap tied to the logo height.
       const subFor = (h: number) => Math.min(26, Math.max(13, h * 0.27));
       const gapFor = (h: number) => h * 0.42;
-      const totalH = (h: number) => welcomeFor(h) * 1.4 + gapFor(h) * 2 + h + subFor(h) * 1.4;
+      const totalH = (h: number) => h + gapFor(h) + subFor(h) * 1.4;
       while (h > 26 && (h * GDG.widthRatio > W - 48 || totalH(h) > bottom - top)) h *= 0.94;
 
-      const welcomeGap = gapFor(h);
-      welcome.style.fontSize = `${welcomeFor(h).toFixed(1)}px`;
+      const lockupGap = gapFor(h);
       sub.style.fontSize = `${subFor(h).toFixed(1)}px`;
-      (title.firstElementChild as HTMLElement).style.gap = `${welcomeGap.toFixed(1)}px`;
+      (title.firstElementChild as HTMLElement).style.gap = `${lockupGap.toFixed(1)}px`;
       const row = spacer.parentElement as HTMLElement;
       row.style.gap = `${(h * GDG.gapRatio).toFixed(1)}px`;
       row.style.height = `${h.toFixed(1)}px`;
@@ -273,7 +268,6 @@ export default function Intro() {
 
         <div ref={titleRef} className={styles.title}>
           <div className={styles.lockup}>
-            <p ref={welcomeRef} className={styles.welcome}>welcome to</p>
             <h1 className={styles.titleRow}>
               <span className="sr-only">GDG Sri Lanka</span>
               <span ref={spacerRef} className={styles.spacer} aria-hidden="true" />

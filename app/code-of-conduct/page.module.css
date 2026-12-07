@@ -72,18 +72,6 @@
   text-decoration: none;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--primary);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.heroIcon,
 .reportIcon {
   display: grid;
   flex: 0 0 auto;
@@ -91,12 +79,6 @@
   background: var(--primary-tint);
   border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
   place-items: center;
-}
-
-.heroIcon {
-  inline-size: 52px;
-  block-size: 52px;
-  border-radius: 16px;
 }
 
 .title {
@@ -187,7 +169,7 @@
 }
 
 .article h2 {
-  margin-block: 10px 22px;
+  margin-block: 0 22px;
   color: var(--strong);
   font-size: clamp(30px, 4vw, 42px);
   font-weight: 600;
@@ -356,7 +338,6 @@
 }
 
 @media (forced-colors: active) {
-  .heroIcon,
   .reportIcon,
   .toc,
   .principles li,

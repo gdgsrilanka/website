@@ -157,14 +157,6 @@
   font-size: 22px;
 }
 
-.memberEyebrow {
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
 .memberText,
 .memberAction {
   display: flex;
@@ -253,7 +245,6 @@
 
 /* Light-on-photo colours for the Join card (same in both themes) */
 .memberCard .memberMark { color: #fff; background: rgba(255, 255, 255, 0.14); }
-.memberCard .memberEyebrow { color: #a8c7fa; }
 .memberCard h2 { color: #fff; }
 .memberCard .memberCopy { color: rgba(255, 255, 255, 0.82); }
 .memberCard .privacy { color: rgba(255, 255, 255, 0.75); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
