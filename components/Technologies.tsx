@@ -6,7 +6,6 @@ export default function Technologies() {
   return (
     <section id="technologies" className={`container ${styles.wrap}`}>
       <div className="section-head">
-        <p className="kicker">// technologies we talk about</p>
         <h2 className="h2">The Google technologies our community builds with.</h2>
         <p className="lede">
           Talks, codelabs and study jams across the Google developer ecosystem — from AI and cloud to mobile and the web.

@@ -72,7 +72,6 @@ export default function Events() {
       <div className={`container ${styles.events}`}>
         <div className="section-head split">
           <div>
-            <p className="kicker">// happening across our community</p>
             <h2 className="h2">Upcoming &amp; ongoing events</h2>
           </div>
           <p className={styles.intro}>
@@ -206,7 +205,6 @@ function MemberRegistration() {
         <span className={styles.memberMark} aria-hidden="true">
           ✦
         </span>
-        <p className={styles.memberEyebrow}>GDG Sri Lanka membership</p>
         <h2 id="membership-title">Join the community.</h2>
         <p className={styles.memberCopy}>
           Register once with Google so organizers and admins can recognize you in

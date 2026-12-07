@@ -8,7 +8,6 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.top}`}>
         <div className={styles.tagsBlock}>
-          <p className="kicker">// tag it so we can find you</p>
           <div className={styles.tags}>
             {hashtags.map((t, i) => (
               <span key={t} className={`${styles.tag} ${i === 0 ? styles.hot : ''}`}>{t}</span>
@@ -17,7 +16,6 @@ export default function Footer() {
         </div>
         <hr className={styles.rule} />
         <div className={styles.organisers}>
-          <p className="kicker">Organised by</p>
           <div className={styles.logos}>
             {chapters.map((c) => (
               <CommunityLogo key={c.name} base={c.logo} name={c.name} height={c.logo.startsWith('women') ? 44 : 34} />
@@ -36,9 +34,6 @@ export default function Footer() {
           ))}
         </div>
         <div className={styles.signOff}>
-          <p className={`kicker ${styles.greet}`}>
-            // <span className="sinhala">ආයුබෝවන්</span> · <span className="tamil">வணக்கம்</span> · welcome
-          </p>
           <p className={styles.big}>
             Little island.
             <br />

@@ -8,7 +8,6 @@ export default function Gallery() {
       <div className={`container ${styles.gallery}`}>
         <div className="section-head split">
           <div>
-            <p className="kicker">// memories</p>
             <h2 className="h2">Moments from the community</h2>
           </div>
           <a

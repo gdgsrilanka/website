@@ -6,7 +6,6 @@ export default function About() {
   return (
     <section id="about" className={`container ${styles.about}`}>
       <div className="section-head">
-        <p className="kicker">// what we do</p>
         <h2 className="h2">A place to learn from peers, not just from slides.</h2>
         <p className="lede">
           We bring developers, designers and students together around Android, Web, Cloud, AI, Firebase and Flutter — through

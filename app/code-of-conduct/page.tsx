@@ -68,12 +68,6 @@ export default function CodeOfConductPage() {
               </ol>
             </nav>
 
-            <p className={styles.eyebrow}>
-              <span className={styles.heroIcon} aria-hidden="true">
-                <Icon name="shield" size={28} />
-              </span>
-              Community standard
-            </p>
             <h1 id="code-of-conduct-title" tabIndex={-1} className={styles.title}>
               Code of Conduct
             </h1>
@@ -98,7 +92,6 @@ export default function CodeOfConductPage() {
 
           <article className={styles.article}>
             <section id="commitment">
-              <p className="kicker">// our promise</p>
               <h2>Our commitment</h2>
               <p>
                 GDG Sri Lanka is committed to an inclusive community experience for everyone, regardless of gender identity or expression, sexual orientation, disability, neurodiversity, physical appearance, body size, ethnicity, nationality, race, age, religion, pregnancy, level of experience or any other protected characteristic.
@@ -109,7 +102,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="expected-behaviour">
-              <p className="kicker">// how we show up</p>
               <h2>Expected behaviour</h2>
               <ol className={styles.principles}>
                 {principles.map((principle, index) => (
@@ -125,7 +117,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="unacceptable-behaviour">
-              <p className="kicker">// zero tolerance</p>
               <h2>Unacceptable behaviour</h2>
               <p>Harassment includes, but is not limited to:</p>
               <ul className={styles.list}>
@@ -143,7 +134,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="reporting">
-              <p className="kicker">// tell us</p>
               <h2>Reporting a concern</h2>
               <div className={styles.reportBox}>
                 <span className={styles.reportIcon} aria-hidden="true">
@@ -166,7 +156,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="response">
-              <p className="kicker">// what happens next</p>
               <h2>How organizers may respond</h2>
               <p>
                 Every concern will be taken seriously and reviewed in context. Depending on the circumstances, organizers may:
@@ -184,7 +173,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="scope">
-              <p className="kicker">// everywhere we gather</p>
               <h2>Where this policy applies</h2>
               <p>
                 This policy applies to attendees, speakers, organizers, volunteers, partners, sponsors, exhibitors, vendors and guests at all GDG Sri Lanka activities.
@@ -195,7 +183,6 @@ export default function CodeOfConductPage() {
             </section>
 
             <section id="partners">
-              <p className="kicker">// shared responsibility</p>
               <h2>Partners and exhibitors</h2>
               <p>
                 Partners, sponsors, exhibitors and vendors are subject to the same standards. Booths, presentations, activities, clothing and promotional material must not create a sexualized, hostile or exclusionary environment. Representatives asked to stop inappropriate behaviour are expected to comply immediately.

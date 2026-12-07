@@ -47,19 +47,11 @@
   text-align: center;
   gap: 34px;
 }
-.welcome {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  margin-right: -0.22em; /* keep the spaced text optically centred */
-}
 .sub {
   font-size: 20px;
   font-weight: 400;
   letter-spacing: 0.01em;
 }
-.welcome,
 .sub {
   color: var(--intro-sub);
 }
@@ -109,13 +101,11 @@
    icon can later fly to the menu bar; they stay hidden until the script has positioned
    them and both images are decoded (data-ready), then share one identical animation so
    they appear as a single logo. Without JS nothing is hidden. */
-:global(html.js) .intro:not([data-ready]) .welcome,
 :global(html.js) .intro:not([data-ready]) .word,
 :global(html.js) .intro:not([data-ready]) .markBox,
 :global(html.js) .intro:not([data-ready]) .sub {
   opacity: 0;
 }
-.intro[data-ready] .welcome,
 .intro[data-ready] .word,
 .intro[data-ready] .markBox,
 .intro[data-ready] .sub {
@@ -225,7 +215,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scene,
   .word,
-  .welcome,
   .sub,
   .markBox { animation: none !important; opacity: 1 !important; }
   :global(:root[data-theme='dark']) .moon { animation: none; opacity: 1; transform: none; }

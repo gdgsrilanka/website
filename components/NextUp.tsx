@@ -35,9 +35,6 @@ export default function NextUp() {
   if (event === undefined) {
     return (
       <div className={styles.next} aria-busy="true">
-        <div className={styles.nextTop}>
-          <span className={`kicker ${styles.nextKicker}`}>// next up</span>
-        </div>
         <p className={`${styles.nextTitle} ${styles.nextLoading}`}>Loading the next event…</p>
         <span className={`${styles.skeleton}`} aria-hidden="true" />
       </div>
@@ -47,9 +44,6 @@ export default function NextUp() {
   if (event === null) {
     return (
       <div className={styles.next}>
-        <div className={styles.nextTop}>
-          <span className={`kicker ${styles.nextKicker}`}>// next up</span>
-        </div>
         <p className={styles.nextTitle}>New events coming soon</p>
         <p className={styles.nextMeta}>Follow GDG Sri Lanka to hear first.</p>
         <a href="#events" className={`link-arrow ${styles.nextLink}`}>See events →</a>
@@ -61,7 +55,6 @@ export default function NextUp() {
   return (
     <div className={styles.next}>
       <div className={styles.nextTop}>
-        <span className={`kicker ${styles.nextKicker}`}>// {event.state === 'ongoing' ? 'happening now' : 'next up'}</span>
         {event.state === 'ongoing' ? (
           <span className={`${styles.pill} ${styles.pillLive}`}>Live</span>
         ) : (

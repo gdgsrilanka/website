@@ -16,7 +16,6 @@
 .col a { color: var(--text2); }
 .colHead { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .signOff { display: flex; flex-direction: column; gap: 18px; padding-top: 24px; }
-.greet { font-size: 15px; }
 .big { font-size: clamp(48px, 7.5vw, 112px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 700; color: var(--strong); }
 .big span { color: var(--muted); }
 .petalsBottom { margin-top: 24px; }

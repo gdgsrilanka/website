@@ -7,9 +7,6 @@ export default function Hero() {
   return (
     <section id="top" className={`${styles.hero} container`}>
       <div className={styles.copy}>
-        <p className={`kicker ${styles.greet}`}>
-          // <span className="sinhala">ආයුබෝවන්</span> · <span className="tamil">வணக்கம்</span> · welcome
-        </p>
         <h2 className={styles.title}>
           Sri Lanka&apos;s developers, <span>learning and building together.</span>
         </h2>

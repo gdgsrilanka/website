@@ -78,7 +78,6 @@ export default function Nav({
 
               <ul className={styles.links}>
                 <li className={styles.menuHeading}>
-                  <span>// explore</span>
                   <strong id="main-menu-title">Find your place in the community.</strong>
                 </li>
                 {navLinks.map((link, index) => (

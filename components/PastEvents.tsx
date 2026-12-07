@@ -15,7 +15,6 @@ export default function PastEvents() {
   return (
     <section id="archive" className={`container section ${styles.archive}`}>
       <div className="section-head">
-        <p className="kicker">// from the archive</p>
         <h2 className="h2">Past events</h2>
         <p className="lede">Every DevFest, I/O Extended and IWD we&apos;ve run — with the photos, talks and people that made them.</p>
       </div>
@@ -34,7 +33,7 @@ export default function PastEvents() {
             <article key={ev.title} className={styles.event}>
               <Photo src={ev.image} label="Add event photo" className={styles.photo} />
               <div className={styles.body}>
-                <span className={styles.kind} style={{ color: toneColor[ev.tone] }}>// {ev.kind}</span>
+                <span className={styles.kind} style={{ color: toneColor[ev.tone] }}>{ev.kind}</span>
                 <h3>{ev.title}</h3>
                 <p>{ev.meta}</p>
                 <a href={ev.url ?? '#gallery'} className={`link-arrow ${styles.link}`}>View photos →</a>

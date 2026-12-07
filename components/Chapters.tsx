@@ -6,7 +6,6 @@ export default function Chapters() {
   return (
     <section id="chapters" className={`container section ${styles.chapters}`}>
       <div className="section-head">
-        <p className="kicker">// one community, three chapters</p>
         <h2 className="h2">Our chapters</h2>
       </div>
       <div className={`grid ${styles.list}`}>
